@@ -89,7 +89,7 @@ int define_mood(int satiety, int happiness, int energy, int health, int cleanlin
 
 // Feeding
 void feed(int& satiety, int& happiness, int& cleanliness) {
-    satiety += 25;
+    satiety += 60;
     happiness += 10;
     cleanliness -= 5;
 
@@ -186,6 +186,76 @@ void lower_stats(int& satiety, int& happiness, int& energy, int& cleanliness) {
     }
     if (cleanliness < 0) {
         cleanliness = 0;
+    }
+}
+
+// RE: broken flower pot
+/*
+ * clean this mess -> +15c +5ha
+ * leave it as it is -> -15c -5ha
+ */
+void broken_pot(int& cleanliness, int& happiness) {
+    std::cout << "Oh no! He broke a pot!!\n";
+    std::cout << "1. Clean up the mess\n";
+    std::cout << "2. Leave everything as it is\n";
+
+    int choice;
+    std::cin >> choice;
+
+    switch (choice) {
+        case 1:
+            std::cout << "Yaay!! Now it's clean here. He's happy :)";
+            cleanliness += 15;
+            happiness += 5;
+            break;
+        case 2:
+            std::cout << "Now it's dirty here, ewww";
+            cleanliness -= 15;
+            happiness -=5;
+            break;
+        default:
+            std::cout << "Invalid input :/";
+            break;
+    }
+}
+
+// RE: climbed a wardrobe
+/*
+ * take him off by yourself -> (50% success rate -10ha)
+ * call him for treats -> +15s
+ * wait till he climbs down by himself -> (40% success rate -10e) +20ha
+ */
+void climbed_wardrobe(int& energy, int& satiety, int& happiness) {
+    std::cout << "Oh no! He climbed up a wardrobe!!\n";
+    std::cout << "1. Take him off\n";
+    std::cout << "2. Offer a treat\n";
+    std::cout << "3. Wait for him to climb down by himself\n";
+
+    int choice;
+    std::cin >> choice;
+
+    switch (choice) {
+        // TODO!!!
+    }
+}
+
+// RE: a stolen fish
+/*
+ * allow him to eat it -> (10% for a failure because of a bone in this fish) +15ha
+ * take the fish away -> -10ha
+ * try to exchange this fish for other treat -> (10% success rate +10ha) -5ha
+ */
+void stolen_fish(int& cleanliness, int& happiness) {
+    std::cout << "Oh no! He stole a fish!!\n";
+    std::cout << "1. Let him eat it\n";
+    std::cout << "2. Take it away\n";
+    std::cout << "3. Exchange a treat for it\n";
+
+    int choice;
+    std::cin >> choice;
+
+    switch (choice) {
+        // TODO!!!
     }
 }
 
