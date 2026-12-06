@@ -1,9 +1,24 @@
+
 #include <iostream>
 #include <cstdlib>
 #include <string>
+#include <ctime>
+
+// Needs
+int satiety = 100;
+int happiness = 100;
+int energy = 100;
+int health = 100;
+int cleanliness = 100;
+// Pet's mood
+int mood = 7;
+
+/*
+=====VISUALS=======
+*/
 
 // Drawing a pet
-void draw_pet(int mood) {
+void draw_pet() {
     switch (mood) {
         case 1:
             std::cout << " /\\_/\\ \n( x.x )\n > ^ < \n";
@@ -31,7 +46,7 @@ void draw_pet(int mood) {
 }
 
 // Displaying pet's mood
-void display_mood(int mood) {
+void display_mood() {
     std::cout << "I am... ";
     switch (mood) {
         case 1:
@@ -58,6 +73,10 @@ void display_mood(int mood) {
 }
 
 
+/*
+=====MOOD AND NEEDS=======
+*/
+
 // Defining pet's mood
 /*
  * 1 - sick
@@ -69,26 +88,26 @@ void display_mood(int mood) {
  * 7 - neutral
  */
 
-int define_mood(int satiety, int happiness, int energy, int health, int cleanliness) {
+void define_mood() {
     if (health < 10) {
-        return 1;
+        mood = 1;
     } else if (energy < 20) {
-        return 2;
+        mood = 2;
     } else if (satiety < 30) {
-        return 3;
+        mood = 3;
     } else if (cleanliness < 20) {
-        return 4;
+        mood = 4;
     } else if (happiness < 30) {
-        return 5;
+        mood = 5;
     } else if (happiness > 85) {
-        return 6;
+        mood = 6;
     } else {
-        return 7;
+        mood = 7;
     }
 }
 
 // Feeding
-void feed(int& satiety, int& happiness, int& cleanliness) {
+void feed() {
     satiety += 60;
     happiness += 10;
     cleanliness -= 5;
@@ -107,7 +126,7 @@ void feed(int& satiety, int& happiness, int& cleanliness) {
 }
 
 // Playing
-void play(int& happiness, int& energy, int& cleanliness) {
+void play() {
     happiness += 30;
     energy -= 15;
     cleanliness -= 5;
@@ -126,7 +145,7 @@ void play(int& happiness, int& energy, int& cleanliness) {
 }
 
 // Sleeping
-void sleep(int& energy, int& satiety, int& cleanliness) {
+void sleep() {
     energy = 100;
     satiety -= 20;
     cleanliness -= 5;
@@ -142,7 +161,7 @@ void sleep(int& energy, int& satiety, int& cleanliness) {
 }
 
 // Wash
-void wash(int& cleanliness, int& happiness, int& energy) {
+void wash() {
     cleanliness = 100;
     happiness -= 10;
     energy += 5;
@@ -157,19 +176,30 @@ void wash(int& cleanliness, int& happiness, int& energy) {
     std::cout << "Washed!\n";
 }
 
-// TODO: the 5th action
+// Heal
+void heal() {
+    health += 50;
 
-void show_stats(int satiety, int happiness, int energy, int health, int cleanliness) {
-    std::cout << "=== STATS ===\n";
-    std::cout << "SATIETY " << satiety << " / 100\n"; 
-    std::cout << "HAPPINESS " << happiness << " / 100\n"; 
-    std::cout << "ENERGY " << energy << " / 100\n"; 
-    std::cout << "HEALTH " << health << " / 100\n"; 
-    std::cout << "CLEANLINESS " << cleanliness << " / 100\n"; 
+    if (health > 100) {
+        health = 100;
+    }
+
+    std::cout << "Washed!\n";
 }
 
-// Lower needs 
-void lower_stats(int& satiety, int& happiness, int& energy, int& cleanliness) {
+// TODO: the 5th action
+
+void show_stats() {
+    std::cout << "=== STATS ===\n";
+    std::cout << "SATIETY " << satiety << " / 100\n";
+    std::cout << "HAPPINESS " << happiness << " / 100\n";
+    std::cout << "ENERGY " << energy << " / 100\n";
+    std::cout << "HEALTH " << health << " / 100\n";
+    std::cout << "CLEANLINESS " << cleanliness << " / 100\n";
+}
+
+// Lower needs
+void lower_stats() {
     satiety -= 10;
     happiness -= 5;
     energy -= 5;
@@ -189,12 +219,15 @@ void lower_stats(int& satiety, int& happiness, int& energy, int& cleanliness) {
     }
 }
 
+/*
+=====RANDOM EVENTS=======
+*/
 // RE: broken flower pot
 /*
  * clean this mess -> +15c +5ha
  * leave it as it is -> -15c -5ha
  */
-void broken_pot(int& cleanliness, int& happiness) {
+void broken_pot() {
     std::cout << "Oh no! He broke a pot!!\n";
     std::cout << "1. Clean up the mess\n";
     std::cout << "2. Leave everything as it is\n";
@@ -204,17 +237,17 @@ void broken_pot(int& cleanliness, int& happiness) {
 
     switch (choice) {
         case 1:
-            std::cout << "Yaay!! Now it's clean here. He's happy :)";
+            std::cout << "Yaay!! Now it's clean here. He's happy :)\n";
             cleanliness += 15;
             happiness += 5;
             break;
         case 2:
-            std::cout << "Now it's dirty here, ewww";
+            std::cout << "Now it's dirty here, ewww\n";
             cleanliness -= 15;
-            happiness -=5;
+            happiness -= 5;
             break;
         default:
-            std::cout << "Invalid input :/";
+            std::cout << "Invalid input :/\n";
             break;
     }
 }
@@ -225,7 +258,8 @@ void broken_pot(int& cleanliness, int& happiness) {
  * call him for treats -> +15s
  * wait till he climbs down by himself -> (40% success rate -10e) +20ha
  */
-void climbed_wardrobe(int& energy, int& satiety, int& happiness) {
+
+void climbed_wardrobe() {
     std::cout << "Oh no! He climbed up a wardrobe!!\n";
     std::cout << "1. Take him off\n";
     std::cout << "2. Offer a treat\n";
@@ -235,9 +269,44 @@ void climbed_wardrobe(int& energy, int& satiety, int& happiness) {
     std::cin >> choice;
 
     switch (choice) {
-        // TODO!!!
+        case 1: {
+            int chance = rand() % 100;
+
+            if (chance < 50) {
+                std::cout << "Yaay!! You took him off!\n";
+            } else {
+                std::cout << "Oh no! He refuses to move!\n";
+            }
+
+            happiness -= 10;
+            break;
+        }
+
+        case 2:
+            std::cout << "He came down for a treat!\n";
+            satiety += 15;
+            break;
+
+        case 3: {
+            int chance = rand() % 100;
+
+            if (chance < 40) {
+                std::cout << "He climbed down by himself!\n";
+                happiness += 20;
+            } else {
+                std::cout << "He is still sitting there...\n";
+            }
+
+            energy -= 10;
+            break;
+        }
+
+        default:
+            std::cout << "Invalid input :/\n";
+            break;
     }
 }
+
 
 // RE: a stolen fish
 /*
@@ -245,7 +314,8 @@ void climbed_wardrobe(int& energy, int& satiety, int& happiness) {
  * take the fish away -> -10ha
  * try to exchange this fish for other treat -> (10% success rate +10ha) -5ha
  */
-void stolen_fish(int& cleanliness, int& happiness) {
+
+void stolen_fish() {
     std::cout << "Oh no! He stole a fish!!\n";
     std::cout << "1. Let him eat it\n";
     std::cout << "2. Take it away\n";
@@ -255,38 +325,86 @@ void stolen_fish(int& cleanliness, int& happiness) {
     std::cin >> choice;
 
     switch (choice) {
-        // TODO!!!
+        case 1: {
+            int chance = rand() % 100;
+
+            if (chance < 90) {
+                std::cout << "Yummy!! He ate the fish!\n";
+                happiness += 15;
+            } else {
+                std::cout << "Oh no! A fish bone!!\n";
+                health -= 10;
+            }
+
+            break;
+        }
+
+        case 2:
+            std::cout << "You took the fish away!\n";
+            happiness -= 10;
+            break;
+
+        case 3: {
+            int chance = rand() % 100;
+
+            if (chance < 10) {
+                std::cout << "Yaay!! He agreed to exchange!\n";
+                happiness += 10;
+            } else {
+                std::cout << "He refused to exchange!\n";
+                happiness -= 5;
+            }
+
+            break;
+        }
+
+        default:
+            std::cout << "Invalid input :/\n";
+            break;
     }
 }
 
-int main() {
-    // Pet's indicators
-    int satiety = 100;
-    int happiness = 100;
-    int energy = 100;
-    int health = 100;
-    int cleanliness = 100;
 
+// Decides which radom event will happen
+void random_event() {
+    int chance = rand() % 100;
+
+    if (chance < 10) {
+        broken_pot();
+    }
+    else if (chance < 20) {
+        climbed_wardrobe();
+    }
+    else if (chance < 30) {
+        stolen_fish();
+    }
+}
+
+
+
+int main() {
+    // For random events
+    srand(time(0));
     // User's input
     int choice = 0;
-    int mood = 7;
 
     while (choice != 7) {
         // Defining mood
-        mood = define_mood(satiety, happiness, energy, health, cleanliness);
+        define_mood();
+
         // Interface
         std::cout << "=== DIGITAL PET ===\n";
 
-        draw_pet(mood);
+        draw_pet();
         std::cout << "\n";
-        display_mood(mood);
-        
+        display_mood();
+
         std::cout << "---------------------\n";
         std::cout << "1. Feed\n";
         std::cout << "2. Play\n";
         std::cout << "3. Sleep\n";
         std::cout << "4. Wash\n";
-        std::cout << "5. -\n";
+        std::cout << "5. Heal\n";
         std::cout << "-------------------\n";
         std::cout << "6. Show stats\n";
         std::cout << "7. Exit\n";
@@ -296,36 +414,56 @@ int main() {
 
         // User input processing
         switch (choice) {
-            case 1: 
-                feed(satiety, happiness, cleanliness);
+            case 1:
+                std::cout << "\033[2J\033[1;1H";
+                feed();
+                // Random event
+                random_event();
                 // Lowering stats after 1 action
-                lower_stats(satiety, happiness, energy, cleanliness);
+                lower_stats();
                 break;
             case 2:
-                play(happiness, energy, cleanliness);
+                std::cout << "\033[2J\033[1;1H";
+                play();
+                // Random event
+                random_event();
                 // Lowering stats after 1 action
-                lower_stats(satiety, happiness, energy, cleanliness);
+                lower_stats();
                 break;
             case 3:
-                sleep(energy, satiety, cleanliness);
+                std::cout << "\033[2J\033[1;1H";
+                sleep();
+                // Random event
+                random_event();
                 // Lowering stats after 1 action
-                lower_stats(satiety, happiness, energy, cleanliness);
+                lower_stats();
                 break;
             case 4:
-                wash(cleanliness, happiness, energy);
+                std::cout << "\033[2J\033[1;1H";
+                wash();
+                // Random event
+                random_event();
                 // Lowering stats after 1 action
-                lower_stats(satiety, happiness, energy, cleanliness);
+                lower_stats();
                 break;
+            case 5:
+                std::cout << "\033[2J\033[1;1H";
+                heal();
+                // Random event
+                random_event();
+                // Lowering stats after 1 action
+                lower_stats();
             case 6:
-                show_stats(satiety, happiness, energy, health, cleanliness);
+                std::cout << "\033[2J\033[1;1H";
+                show_stats();
                 break;
-            default: 
+            case 7:
+                return 0;
+            default:
+                std::cout << "\033[2J\033[1;1H";
                 std::cout << "Invalid!\n";
                 break;
         }
-
-        // Clearing this output
-        std::cout << "\033[2J\033[1;1H";
     }
 
     return 0;
