@@ -83,3 +83,7 @@ You need to have a **C++ compiler** installed on your system (e.g. GCC, Clang, o
    ```bash
    ./DigitalPet
    ```
+
+## License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
