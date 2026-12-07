@@ -1,7 +1,6 @@
 
 #include <iostream>
 #include <cstdlib>
-#include <string>
 #include <ctime>
 
 // Needs
@@ -12,6 +11,8 @@ int health = 100;
 int cleanliness = 100;
 // Pet's mood
 int mood = 7;
+// If pet is taken away
+bool pet_taken_away = false;
 
 /*
 =====VISUALS=======
@@ -71,6 +72,42 @@ void display_mood() {
             std::cout << "OK! \n";
     }
 }
+
+
+// Instructions
+void instructions() {
+    std::cout << "=== HOW TO PLAY ===\n\n";
+
+    std::cout << "Welcome to Digital Pet!\n";
+    std::cout << "Take care of your little pet and keep it happy!\n\n";
+
+    std::cout << "=== PET'S NEEDS ===\n";
+    std::cout << "SATIETY - how full your pet is.\n";
+    std::cout << "HAPPINESS - how happy your pet is.\n";
+    std::cout << "ENERGY - how much energy your pet has.\n";
+    std::cout << "HEALTH - your pet's physical condition.\n";
+    std::cout << "CLEANLINESS - how clean your pet is.\n\n";
+
+    std::cout << "=== ACTIONS ===\n";
+    std::cout << "1. Feed - increases satiety.\n";
+    std::cout << "2. Play - increases happiness.\n";
+    std::cout << "3. Sleep - restores energy.\n";
+    std::cout << "4. Wash - restores cleanliness.\n\n";
+    std::cout << "5. Heal - restores health.\n\n";
+
+    std::cout << "=== RANDOM EVENTS ===\n";
+    std::cout << "Unexpected situations may happen after your actions!\n";
+    std::cout << "Choose how to react to them.\n";
+    std::cout << "Some choices may succeed or fail!\n\n";
+
+    std::cout << "=== IMPORTANT ===\n";
+    std::cout << "Keep all your pet's needs above 0!\n";
+    std::cout << "Each action can improve some stats and lower others.\n";
+    std::cout << "All stats range from 0 to 100.\n\n";
+
+    std::cout << "Good luck and have fun!\n";
+}
+
 
 
 /*
@@ -187,8 +224,6 @@ void heal() {
     std::cout << "Washed!\n";
 }
 
-// TODO: the 5th action
-
 void show_stats() {
     std::cout << "=== STATS ===\n";
     std::cout << "SATIETY " << satiety << " / 100\n";
@@ -218,6 +253,21 @@ void lower_stats() {
         cleanliness = 0;
     }
 }
+
+
+// Checks if PPS should take user's pet away
+void check_pet_status() {
+    if (health < 25 || satiety < 10 ||
+        happiness < 10 || energy < 5 ||
+        cleanliness < 5) {
+
+        std::cout << "\nYOUR PET HAS BEEN TAKEN AWAY!\n";
+        std::cout << "The Pet Protection Service took your pet because of poor care.\n";
+
+        pet_taken_away = true;
+    }
+}
+
 
 /*
 =====RANDOM EVENTS=======
@@ -388,7 +438,7 @@ int main() {
     // User's input
     int choice = 0;
 
-    while (choice != 7) {
+    while (choice != 8 && !pet_taken_away) {
         // Defining mood
         define_mood();
 
@@ -407,7 +457,8 @@ int main() {
         std::cout << "5. Heal\n";
         std::cout << "-------------------\n";
         std::cout << "6. Show stats\n";
-        std::cout << "7. Exit\n";
+        std::cout << "7. Instructions\n";
+        std::cout << "8. Exit\n";
 
         // User's input
         std::cin >> choice;
@@ -458,12 +509,18 @@ int main() {
                 show_stats();
                 break;
             case 7:
+                std::cout << "\033[2J\033[1;1H";
+                instructions();
+                break;
+            case 8:
                 return 0;
             default:
                 std::cout << "\033[2J\033[1;1H";
                 std::cout << "Invalid!\n";
                 break;
         }
+
+        check_pet_status();
     }
 
     return 0;
