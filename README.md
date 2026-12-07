@@ -60,8 +60,6 @@ You need to have a **C++ compiler** installed on your system (e.g. GCC, Clang, o
    cd DigitalPet
    ```
 
-   **Note:** This repository is private, so you need to have access to it on GitHub.
-
 2. Compile the source code:
 
    **Windows (GCC / MinGW):**
